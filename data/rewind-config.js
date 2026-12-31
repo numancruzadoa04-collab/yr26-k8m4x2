@@ -86,7 +86,24 @@ window.REWIND_CONFIG = {
     'assets/curated/photos/upload-s02-opt-3-1798716652428.jpg': '50% 35%',
     'assets/curated/clips/upload-s03-feb-1-1798717051605.mp4': '62% 77%',
     'assets/curated/clips/upload-s03-feb-2-1798716937942.mp4': '50% 35%',
-    'assets/curated/clips/upload-s03-feb-3-1798716930296.mp4': '50% 35%'
+    'assets/curated/clips/upload-s03-feb-3-1798716930296.mp4': '50% 35%',
+    'assets/curated/photos/upload-s06-still-1-1798727290803.jpg': '50% 35%',
+    'assets/curated/clips/jun-12-dinner-date.mp4': '58% 100%',
+    'assets/curated/photos/upload-s06-still-3-1798721282373.jpg': '50% 35%',
+    'assets/curated/clips/upload-s06-still-4-1798721593116.mov': '50% 35%',
+    'assets/curated/photos/upload-s07-opt-2-1798727872786.jpg': '50% 35%',
+    'assets/curated/photos/upload-s09-holo-1-1798728000262.jpg': '50% 35%',
+    'assets/curated/photos/upload-s09-holo-2-1798728150925.jpg': '50% 35%',
+    'assets/curated/clips/upload-s09-holo-3-1798727844058.mp4': '50% 35%',
+    'assets/curated/photos/upload-s10-pin-1-back-1798728350905.jpg': '50% 35%',
+    'assets/curated/clips/mar-29-samgyup-dragons.mp4': '50% 74%',
+    'assets/curated/photos/upload-s10-pin-4-back-1798728362284.jpg': '50% 35%',
+    'assets/curated/clips/upload-s12-tile-01-1798728901919.mp4': '50% 35%',
+    'assets/curated/clips/upload-s12-tile-03-1798729621539.mp4': '50% 35%',
+    'assets/curated/clips/upload-s12-tile-04-1798729327113.mov': '50% 35%',
+    'assets/curated/clips/upload-s12-tile-05-1798729076300.mp4': '50% 35%',
+    'assets/curated/clips/upload-s12-tile-06-1798729785871.mov': '50% 35%',
+    'assets/curated/clips/upload-s12-tile-08-1798729159507.mov': '50% 35%'
   },
 
   /* Per-Slide Real Soundtrack (verified HTTPS 30s .m4a previews + art from data/music-catalog.json) */
@@ -289,10 +306,10 @@ window.REWIND_CONFIG = {
       options: [
         {
           key: 'I',
-          label: 'Mobile Legends + Couple DP',
+          label: 'Mobile Legends',
           isCorrect: true,
           badge: 'VERDICT • DUO QUEUE LEGENDS',
-          response: 'Jean locking Layla and casually dropping triple kills while I roam & peel — all with our hilariously girly Barbie movie couple DP.',
+          response: 'Jean carrying with Mage and MM Triple kills while Numan does Roam. Umabot pa sa point where both of us got matching pfp (barbie slay)',
           handNote: 'mythic in love.',
           media: {
             src: 'assets/curated/photos/obsessions-ml-couple-dp.jpg',
@@ -305,12 +322,13 @@ window.REWIND_CONFIG = {
           label: 'Rubik’s Cube Obsession',
           isCorrect: true,
           badge: 'VERDICT • TWIST & TURN ERA',
-          response: 'Completely laser-locked on solving that Rubik’s cube — even in the middle of our most serious conversations.',
+          response: "Yiheng Wang kasalanan mo 'to, we got too obsessed and did it in the most serious moments HAHA IYKYK",
           handNote: 'still somehow cute.',
           media: {
-            src: 'assets/curated/clips/nov-13-glorietta.mp4',
-            type: 'video',
-            alt: 'Glorietta date and Rubiks obsession clip'
+            src: 'assets/curated/photos/upload-s07-opt-2-1798727872786.jpg',
+            type: 'image',
+            objectPosition: '50% 35%',
+            alt: 'Rubiks cube obsession photo'
           }
         },
         {
@@ -318,7 +336,7 @@ window.REWIND_CONFIG = {
           label: 'Endless Video Calls',
           isCorrect: true,
           badge: 'VERDICT • ALWAYS ON CALL',
-          response: 'Even when we were miles apart, the call stayed open through homework, yapping, sleepy smiles, and quiet screens.',
+          response: 'Even when we were miles apart, the call stayed open through review sesh, yapping, sleepy smiles, and quiet screens.',
           handNote: 'best part of the day.',
           media: {
             src: 'assets/curated/clips/obsessions-video-calls.mp4',
@@ -328,10 +346,10 @@ window.REWIND_CONFIG = {
         },
         {
           key: 'IV',
-          label: 'Late-Night Study Dates',
+          label: 'Study Dates',
           isCorrect: true,
           badge: 'VERDICT • SWEETEST ROUTINE',
-          response: 'The real backbone of 2026: iced coffee, half-finished notes, bingsu breaks, and somehow always getting more laughing done than studying.',
+          response: 'Even when we are busy we manage to have time with eachother by doing the work next to eachother (dali nga lang madistract jk) best study buddy',
           handNote: '10/10 study buddy.',
           media: {
             src: 'assets/curated/photos/may-17-study-selfie.jpg',
@@ -523,10 +541,10 @@ window.REWIND_CONFIG = {
       label: 'ENCHANTED KINGDOM',
       timecode: 'JUN 01 • CAROUSEL',
       quote: '“fairy lights, ride lines, and smiling until our cheeks hurt.”',
-      src: 'assets/curated/photos/jun-01-ek-carousel.jpg',
+      src: 'assets/curated/photos/upload-s06-still-1-1798727290803.jpg',
       type: 'image',
-      alt: 'Jean by the Enchanted Kingdom carousel',
-      objectPosition: '50% 56%',
+      alt: 'Enchanted Kingdom photo',
+      objectPosition: '50% 35%',
       palette: { a: '#00f0c8', b: '#ff3b9a', c: '#3b128f' }
     },
     {
@@ -537,7 +555,7 @@ window.REWIND_CONFIG = {
       src: 'assets/curated/clips/jun-12-dinner-date.mp4',
       type: 'video',
       alt: 'June 12 dinner date clip',
-      objectPosition: '50% 45%',
+      objectPosition: '58% 100%',
       palette: { a: '#c8ff2e', b: '#2b6cff', c: '#271352' }
     },
     {
@@ -545,10 +563,10 @@ window.REWIND_CONFIG = {
       label: 'OBSESSION + PLAYHAUS',
       timecode: 'JUN 13 • MOVIE NIGHT',
       quote: '“your hilarious ‘obsessive gf’ stare selfie — and we didn’t even take a pic at Playhaus because it was just that nice.”',
-      src: 'assets/curated/photos/jun-13-obsession-stare.jpg',
+      src: 'assets/curated/photos/upload-s06-still-3-1798721282373.jpg',
       type: 'image',
-      alt: 'June 13 Obsession movie and playful stare selfie frame',
-      objectPosition: '50% 46%',
+      alt: 'June 13 Obsession movie and playful stare selfie',
+      objectPosition: '50% 35%',
       palette: { a: '#ff2a85', b: '#00f0c8', c: '#1a0a3d' }
     },
     {
@@ -556,10 +574,10 @@ window.REWIND_CONFIG = {
       label: 'MUSEUM DATE',
       timecode: 'JUN 18 • QUIET ART',
       quote: '“walking slow past every painting like we were in a film.”',
-      src: 'assets/curated/photos/jun-18-museum-date.jpg',
-      type: 'image',
-      alt: 'June 18 museum date photo',
-      objectPosition: '50% 45%',
+      src: 'assets/curated/clips/upload-s06-still-4-1798721593116.mov',
+      type: 'video',
+      alt: 'June 18 museum date clip',
+      objectPosition: '50% 35%',
       palette: { a: '#f0ff66', b: '#00f0c8', c: '#25104f' }
     }
   ],
@@ -590,10 +608,10 @@ window.REWIND_CONFIG = {
       date: 'OCT 22, 2026',
       place: 'GIFTS + MATCHA',
       note: 'Celebrating the brightest person in my 2026 with flowers, matcha, and a whole day just for you.',
-      src: 'assets/curated/photos/oct-22-birthday-jean.jpg',
+      src: 'assets/curated/photos/upload-s09-holo-1-1798728000262.jpg',
       type: 'image',
       alt: 'Jean birthday portrait',
-      objectPosition: '50% 30%'
+      objectPosition: '50% 35%'
     },
     {
       chip: 'OCT 25',
@@ -601,12 +619,12 @@ window.REWIND_CONFIG = {
       rarity: 'CORE MILESTONE',
       title: 'Meets My Friends',
       date: 'OCT 25, 2026',
-      place: "NEALLO'S • RD STAYCATION",
-      note: 'Watching you fit right in with my friends at Neallo’s before our cozy RD staycation made me fall for you twice over.',
-      src: 'assets/curated/photos/oct-25-friends-neallos.jpg',
+      place: "NEALLO'S",
+      note: 'First hangout natin sa malibay and my friends absolutely had a blast with u. On eof the most memorable nights esp going home tgt after',
+      src: 'assets/curated/photos/upload-s09-holo-2-1798728150925.jpg',
       type: 'image',
       alt: 'Jean meets Numan friends at Neallos',
-      objectPosition: '50% 38%'
+      objectPosition: '50% 35%'
     },
     {
       chip: 'NOV 13',
@@ -615,11 +633,11 @@ window.REWIND_CONFIG = {
       title: 'Glorietta + Rubik’s',
       date: 'NOV 13, 2026',
       place: 'GLORIETTA • RD STAYCATION',
-      note: 'Completely laser-locked on solving that Rubik’s cube even mid-conversation, then winding down at our cozy RD staycation.',
-      src: 'assets/curated/clips/nov-13-glorietta.mp4',
+      note: 'Cozy and chill date, cutie book sesh with the cutest girl',
+      src: 'assets/curated/clips/upload-s09-holo-3-1798727844058.mp4',
       type: 'video',
-      alt: 'November 13 Glorietta date, Rubiks obsession and RD staycation clip',
-      objectPosition: '50% 45%'
+      alt: 'November 13 Glorietta date and book sesh clip',
+      objectPosition: '50% 35%'
     }
   ],
 
@@ -662,8 +680,9 @@ window.REWIND_CONFIG = {
         tapeClass: 'washi-tape--periwinkle',
         pinImg: 'assets/curated/vision/pin-ek.jpg',
         reality: {
-          src: 'assets/curated/photos/jun-01-ek-hero-selfie.jpg',
+          src: 'assets/curated/photos/upload-s10-pin-1-back-1798728350905.jpg',
           type: 'image',
+          objectPosition: '50% 35%',
           alt: 'Enchanted Kingdom couple selfie'
         }
       },
@@ -692,6 +711,7 @@ window.REWIND_CONFIG = {
         reality: {
           src: 'assets/curated/clips/mar-29-samgyup-dragons.mp4',
           type: 'video',
+          objectPosition: '50% 74%',
           alt: 'Samgyup and dragons clip'
         }
       },
@@ -704,8 +724,9 @@ window.REWIND_CONFIG = {
         tapeClass: 'washi-tape--pink',
         pinImg: 'assets/curated/vision/pin-movie.jpg',
         reality: {
-          src: 'assets/curated/photos/jun-13-obsession-stare.jpg',
+          src: 'assets/curated/photos/upload-s10-pin-4-back-1798728362284.jpg',
           type: 'image',
+          objectPosition: '50% 35%',
           alt: 'June 13 Obsession movie and playful stare selfie'
         }
       },
@@ -746,8 +767,8 @@ window.REWIND_CONFIG = {
     headline: 'The plushie',
     headlineItalic: 'family.',
     badge: '2026 ADDITION • MEET LOU ♡',
-    diaryTitle: 'we manifested the bear & bunny pin IRL.',
-    diaryText: 'From bears and bunny to the Dunkin’ donut pillow, glowing cat lamp, late-night snacks, and Baek Sehee books — every cozy corner got softer this year, especially after Numan gifted Lou to join the whole family.',
+    diaryTitle: 'ljus finally has a baby brother',
+    diaryText: 'From pibble and ljus to the awkward dunkin pillow lore, glowing katie, — every cozy corner got softer this year, especially after Lou joined the family.',
     photos: [
       {
         src: 'assets/curated/photos/plushie-family-crew.jpg',
@@ -755,15 +776,15 @@ window.REWIND_CONFIG = {
         shortLabel: 'the whole crew + lou ♡',
         date: '2026 • PLUSHIE FAMILY',
         label: 'Meet Lou & The Crew',
-        caption: 'Bears, bunny, Dunkin’ donut pillow, and Lou — our newest 2026 family member gifted by Numan.'
+        caption: 'Ljus, Pibbie, Katie, and our newest 2026 family member, Lou'
       },
       {
         src: 'assets/curated/photos/plushie-family-cozy.jpg',
         type: 'image',
-        shortLabel: 'cat lamp & cozy reads',
+        shortLabel: 'Katie & cozy reads',
         date: '2026 • COZY NIGHT',
         label: 'Cozy Night In',
-        caption: 'Glowing cat lamp, snacks, Baek Sehee books, and the sweetest little plushie cuddle crew.'
+        caption: 'Katie, snacks, Baek Sehee books, and the sweetest little plushie cuddle crew.'
       }
     ]
   },
@@ -771,8 +792,9 @@ window.REWIND_CONFIG = {
   /* Slide 12: Chronological Scrapbook Mosaic (12 tiles = crisp 3x4 grid, .mood-twilight) */
   mosaic: [
     {
-      src: 'assets/curated/clips/jan-27-study-date.mp4',
+      src: 'assets/curated/clips/upload-s12-tile-01-1798728901919.mp4',
       type: 'video',
+      objectPosition: '50% 35%',
       shortDate: 'JAN 27',
       date: 'JAN 27, 2026',
       label: 'Study Date',
@@ -787,35 +809,39 @@ window.REWIND_CONFIG = {
       caption: 'Valentine’s night lights and our favorite February soundtrack.'
     },
     {
-      src: 'assets/curated/photos/mar-12-dmnd-mirror.jpg',
-      type: 'image',
+      src: 'assets/curated/clips/upload-s12-tile-03-1798729621539.mp4',
+      type: 'video',
+      objectPosition: '50% 35%',
       shortDate: 'MAR 12',
       date: 'MAR 12, 2026',
-      label: 'DMND Mirror',
-      caption: 'Mirror selfie during our cozy March DMND staycation streak.'
+      label: 'Staycations',
+      caption: 'Mirror selfie during our cozy staycation streak.'
     },
     {
-      src: 'assets/curated/photos/mar-12-dmnd-pizza.jpg',
-      type: 'image',
+      src: 'assets/curated/clips/upload-s12-tile-04-1798729327113.mov',
+      type: 'video',
+      objectPosition: '50% 35%',
       shortDate: 'MAR 12',
       date: 'MAR 12, 2026',
-      label: 'Pizza Morning',
-      caption: 'Morning pizza hits completely different after dawn skies.'
+      label: 'Selfies this year',
+      caption: 'Lots of selfies this year'
     },
     {
-      src: 'assets/curated/photos/mar-12-swimming-jean.jpg',
-      type: 'image',
+      src: 'assets/curated/clips/upload-s12-tile-05-1798729076300.mp4',
+      type: 'video',
+      objectPosition: '50% 35%',
       shortDate: 'MAR 12',
       date: 'MAR 12, 2026',
       label: 'Poolside',
       caption: 'Jean by the pool right before the night swim laughs started.'
     },
     {
-      src: 'assets/curated/clips/apr-17-study-date.mp4',
+      src: 'assets/curated/clips/upload-s12-tile-06-1798729785871.mov',
       type: 'video',
+      objectPosition: '50% 35%',
       shortDate: 'APR 17',
       date: 'APR 17, 2026',
-      label: 'Study Night',
+      label: 'Cafe Date',
       caption: 'April study date — proving two heads are better than one.'
     },
     {
@@ -827,8 +853,9 @@ window.REWIND_CONFIG = {
       caption: 'That grin mid-bite that I had to save immediately.'
     },
     {
-      src: 'assets/curated/clips/jun-01-ek-clip.mp4',
+      src: 'assets/curated/clips/upload-s12-tile-08-1798729159507.mov',
       type: 'video',
+      objectPosition: '50% 35%',
       shortDate: 'JUN 01',
       date: 'JUN 01, 2026',
       label: 'EK Clip',
@@ -873,7 +900,7 @@ window.REWIND_CONFIG = {
     kicker: 'CHAPTER 13 • 13 / 13',
     heading: 'Here is to',
     headingItalic: 'every next year.',
-    letter: 'Hand in hand. You & me. Today, tomorrow, forever. Thank you for making 2026 the warmest, funniest, softest year of my life — from our very first study date in January, to Feb Fair lights, crazy March detours, Enchanted Kingdom, your birthday blooms, welcoming Lou to the plushie crew, and every late-night video call in between.',
+    letter: 'Hand in hand. You & me. Today, tomorrow, forever. Thank you for making 2026 the warmest, funniest, softest year of my life — from our very first study date in January, to Feb Fair lights,super dami march dates, Enchanted Kingdom, your birthday celeb, welcoming Lou to our fam, and every late-night video call in between.',
     signoff: '— always yours, Numan ♥',
     footerNote: 'NUMAN & JEAN • OUR 2026 REWIND',
     posterStats: ['13 CHAPTERS', '56+ MEMORIES', 'JAN — DEC 2026'],

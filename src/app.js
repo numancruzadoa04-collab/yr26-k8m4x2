@@ -181,7 +181,7 @@
 
     if (isVideoItem(item)) {
       const posterAttr = item && item.poster ? ` poster="${esc(item.poster)}"` : '';
-      return `<video src="${src}" autoplay muted loop playsinline preload="metadata" aria-label="${alt}"${posterAttr}${cls}${styleAttr}${dataAttr}></video>`;
+      return `<video src="${src}" muted loop playsinline preload="metadata" aria-label="${alt}"${posterAttr}${cls}${styleAttr}${dataAttr}></video>`;
     }
     return `<img src="${src}" alt="${alt}" loading="eager" decoding="async"${cls}${styleAttr}${dataAttr} />`;
   }
