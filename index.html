@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dream-pop-scrapbook">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230A0A0E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2300F0C8' stroke-width='3'/%3E%3Cpath d='M32 45s-13-7.9-13-17.5A7.6 7.6 0 0 1 32 22a7.6 7.6 0 0 1 13 5.5C45 37.1 32 45 32 45Z' fill='%23C8FF2E'/%3E%3C/svg%3E" />
+
+  <title>For Jean ♡</title>
+  <meta property="og:title" content="For Jean ♡" />
+  <meta property="og:description" content="Tap to open • 2026 Wrapped (passcode required)" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body class="gallery-body">
+  <!-- Ambient floating mood backdrop for desktop gallery framing -->
+  <div class="gallery-backdrop" id="galleryBackdrop" aria-hidden="true"></div>
+
+  <!-- Desktop edge metadata -->
+  <div class="gallery-meta gallery-meta--tl" aria-hidden="true">
+    <span>NUMAN &amp; JEAN</span>
+    <span class="dot">•</span>
+    <span>OUR 2026 WRAPPED</span>
+  </div>
+  <div class="gallery-meta gallery-meta--tr" aria-hidden="true">
+    <span>13 CHAPTERS &amp; SOUNDTRACK</span>
+  </div>
+  <div class="gallery-meta gallery-meta--bl" aria-hidden="true">
+    <span>TAP OR ← / → TO FLIP</span>
+    <span class="dot">•</span>
+    <span>HOLD TO PAUSE</span>
+  </div>
+  <div class="gallery-meta gallery-meta--br" aria-hidden="true">
+    <span>M: MUSIC</span>
+    <span class="dot">•</span>
+    <span>VOL. 2026 WRAPPED</span>
+  </div>
+
+  <!-- Desktop previous arrow -->
+  <button class="desktop-nav desktop-nav--prev" id="desktopPrev" type="button" aria-label="Previous chapter">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+
+  <main class="phone-frame fx-grain" id="storyShell" role="region" aria-label="Numan and Jean 2026 interactive rewind">
+    <!-- Top Story Chrome: progress rail, frame counter, spinning mini-vinyl player -->
+    <header class="story-chrome" id="storyChrome">
+      <div class="progress-rail" id="progressRail" aria-label="Chapter progress"></div>
+      <div class="chrome-row">
+        <div class="chrome-left">
+          <span class="frame-counter" id="frameCounter">01 / 13</span>
+          <span class="pause-pill" id="pausePill" hidden>PAUSED</span>
+        </div>
+        <button class="music-pill" id="soundToggle" type="button" data-interactive aria-pressed="false" aria-label="Toggle chapter soundtrack">
+          <span class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+            <img class="vinyl-art" id="vinylArt" src="" alt="" hidden />
+          </span>
+          <span class="track-marquee">
+            <span id="soundTrack">Play music ♪</span>
+          </span>
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide Deck Viewport -->
+    <div class="slides-viewport" id="slidesViewport"></div>
+
+    <!-- Bottom navigation whisper on passive slides -->
+    <div class="bottom-whisper" id="bottomWhisper" aria-hidden="true">tap right to continue →</div>
+
+    <!-- Toast notification pill -->
+    <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
+
+    <!-- Mixed Photo / Video Lightbox -->
+    <div class="lightbox" id="lightbox" hidden data-interactive role="dialog" aria-modal="true" aria-label="Memory detail view">
+      <button class="lightbox-close" id="lightboxCycleBtn" type="button" data-interactive hidden style="left:16px;right:auto" aria-label="Next vision board screenshot">NEXT BOARD →</button>
+      <button class="lightbox-close" id="lightboxClose" type="button" data-interactive aria-label="Close memory view">CLOSE ×</button>
+      <figure class="lightbox-figure">
+        <div class="lightbox-media" id="lightboxMedia"></div>
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-meta" id="lightboxMeta">2026</span>
+          <p id="lightboxText"></p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Dreamy Neon Topographic 4-Digit Passcode Lock Screen (2230) -->
+    <div class="lock-overlay" id="lockOverlay" data-interactive role="dialog" aria-modal="true" aria-label="Enter passcode to unlock our 2026 wrapped">
+      <canvas class="topo-canvas" id="lockTopoCanvas" aria-hidden="true"></canvas>
+      <div class="lock-card" id="lockCard">
+        <span class="lock-kicker">2026 WRAPPED • PRIVATE</span>
+        <h2 class="lock-title">For Jean’s eyes only.</h2>
+        <div class="lock-dots" id="lockDots" aria-hidden="true">
+          <span class="lock-dot" data-dot="0"></span>
+          <span class="lock-dot" data-dot="1"></span>
+          <span class="lock-dot" data-dot="2"></span>
+          <span class="lock-dot" data-dot="3"></span>
+        </div>
+        <p class="lock-hint" id="lockHint" aria-live="polite">enter our four numbers</p>
+        <div class="lock-keypad" role="group" aria-label="Passcode keypad">
+          <button type="button" class="lock-key" data-lock-key="1">1</button>
+          <button type="button" class="lock-key" data-lock-key="2">2</button>
+          <button type="button" class="lock-key" data-lock-key="3">3</button>
+          <button type="button" class="lock-key" data-lock-key="4">4</button>
+          <button type="button" class="lock-key" data-lock-key="5">5</button>
+          <button type="button" class="lock-key" data-lock-key="6">6</button>
+          <button type="button" class="lock-key" data-lock-key="7">7</button>
+          <button type="button" class="lock-key" data-lock-key="8">8</button>
+          <button type="button" class="lock-key" data-lock-key="9">9</button>
+          <button type="button" class="lock-key lock-key--muted" data-lock-key="back" aria-label="Delete last digit">⌫</button>
+          <button type="button" class="lock-key" data-lock-key="0">0</button>
+          <button type="button" class="lock-key lock-key--muted" data-lock-key="heart" aria-label="Show hint">♡</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Desktop next arrow -->
+  <button class="desktop-nav desktop-nav--next" id="desktopNext" type="button" aria-label="Next chapter">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+
+  <script src="data/rewind-config.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Our 2026 Rewind — Spotify Wrapped 2026 Design Tokens & Chromatic Worlds
+   Bold · Kinetic · Liquid Chrome · Topographic Neon · Face-First Framing
+   ========================================================================== */
+
+:root {
+  /* Fonts (loaded via Google Fonts in index.html) */
+  --font-display: 'Syne', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-grotesk: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Bricolage Grotesque', 'Syne', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Tight Bold Wrapped Typography Scale */
+  --text-2xs: clamp(0.5625rem, 2.2vw, 0.625rem);
+  --text-xs: clamp(0.66rem, 2.6vw, 0.74rem);
+  --text-sm: clamp(0.78rem, 3vw, 0.875rem);
+  --text-base: clamp(0.9rem, 3.6vw, 0.99rem);
+  --text-lg: clamp(1.12rem, 4.6vw, 1.32rem);
+  --text-xl: clamp(1.5rem, 6.4vw, 1.92rem);
+  --text-2xl: clamp(1.96rem, 8.6vw, 2.65rem);
+  --text-hero: clamp(2.65rem, 12vw, 3.65rem);
+
+  /* Spacing & Radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  /* Safe Areas & Mobile Shell */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --story-max-w: 420px;
+
+  /* Kinetic Wrapped Spring Curves */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slam: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-silk: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-ambient: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Dynamic Runtime Accents */
+  --slide-accent-a: #00f0c8;
+  --slide-accent-b: #ff2a85;
+  --slide-accent-c: #2b6cff;
+
+  /* 3D Holographic Tilt Variables */
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --foil-x: 50%;
+  --foil-y: 50%;
+
+  /* Signal Brand Neon Palette */
+  --wrapped-black: #0a0a0e;
+  --wrapped-white: #f7f8fa;
+  --wrapped-lime: #c8ff2e;
+  --wrapped-green: #1ed760;
+  --wrapped-cyan: #00f0c8;
+  --wrapped-cobalt: #1638f5;
+  --wrapped-cobalt-bright: #2b6cff;
+  --wrapped-magenta: #ff2a85;
+  --wrapped-magenta-deep: #e51968;
+  --wrapped-tangerine: #ff4f17;
+  --wrapped-violet: #3b128f;
+  --wrapped-coral: #ff3864;
+  --wrapped-yellow: #f0ff66;
+
+  /* Base Surface Defaults (Obsidian) */
+  --bg: var(--wrapped-black);
+  --bg-elevated: rgba(255, 255, 255, 0.1);
+  --surface: rgba(255, 255, 255, 0.09);
+  --surface-strong: rgba(255, 255, 255, 0.17);
+  --card-bg: rgba(14, 14, 20, 0.84);
+  --paper-card: #12121a;
+  --paper-ink: #f7f8fa;
+  --border: rgba(255, 255, 255, 0.24);
+  --border-soft: rgba(255, 255, 255, 0.14);
+  --text: var(--wrapped-white);
+  --text-muted: rgba(247, 248, 250, 0.78);
+  --text-faint: rgba(247, 248, 250, 0.56);
+  --accent-1: var(--wrapped-lime);
+  --accent-2: var(--wrapped-cyan);
+  --accent-3: var(--wrapped-magenta);
+  --accent-4: var(--wrapped-cobalt-bright);
+  --accent-ink: #0a0a0e;
+  --ticker-bg: var(--wrapped-lime);
+  --ticker-ink: #0a0a0e;
+  --grain-opacity: 0.068;
+  --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 26px 64px rgba(0, 0, 0, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   1. .mood-obsidian — Electric Liquid Obsidian (#0A0A0E + Cobalt/Magenta/Teal)
+   -------------------------------------------------------------------------- */
+.mood-obsidian,
+.mood-velvet {
+  --bg: #0a0a0e;
+  --bg-elevated: rgba(255, 255, 255, 0.1);
+  --surface: rgba(255, 255, 255, 0.09);
+  --surface-strong: rgba(0, 240, 200, 0.18);
+  --card-bg: rgba(14, 14, 22, 0.86);
+  --paper-card: #14141f;
+  --paper-ink: #f7f8fa;
+  --border: rgba(255, 255, 255, 0.24);
+  --border-soft: rgba(0, 240, 200, 0.22);
+  --text: #f7f8fa;
+  --text-muted: rgba(247, 248, 250, 0.78);
+  --text-faint: rgba(247, 248, 250, 0.54);
+  --accent-1: #00f0c8;
+  --accent-2: #ff2a85;
+  --accent-3: #2b6cff;
+  --accent-4: #c8ff2e;
+  --accent-ink: #0a0a0e;
+  --ticker-bg: #00f0c8;
+  --ticker-ink: #0a0a0e;
+  --blob-a: rgba(43, 108, 255, 0.58);
+  --blob-b: rgba(255, 42, 133, 0.5);
+  --blob-c: rgba(0, 240, 200, 0.36);
+  --rim-glow: rgba(0, 240, 200, 0.55);
+  color: var(--text);
+  background:
+    radial-gradient(95% 65% at 10% 8%, rgba(43, 108, 255, 0.44) 0%, transparent 56%),
+    radial-gradient(90% 62% at 92% 24%, rgba(255, 42, 133, 0.38) 0%, transparent 54%),
+    radial-gradient(100% 70% at 50% 96%, rgba(0, 240, 200, 0.26) 0%, transparent 58%),
+    #0a0a0e;
+}
+
+/* --------------------------------------------------------------------------
+   2. .mood-cobalt — Wrapped Electric Cobalt (#1638F5 + Acid Lime #C8FF2E)
+   -------------------------------------------------------------------------- */
+.mood-cobalt {
+  --bg: #1638f5;
+  --bg-elevated: rgba(8, 16, 62, 0.42);
+  --surface: rgba(255, 255, 255, 0.14);
+  --surface-strong: rgba(200, 255, 46, 0.24);
+  --card-bg: rgba(9, 18, 66, 0.82);
+  --paper-card: #0c1752;
+  --paper-ink: #ffffff;
+  --border: rgba(255, 255, 255, 0.3);
+  --border-soft: rgba(200, 255, 46, 0.32);
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.84);
+  --text-faint: rgba(255, 255, 255, 0.62);
+  --accent-1: #c8ff2e;
+  --accent-2: #00f0c8;
+  --accent-3: #ff2a85;
+  --accent-4: #ffffff;
+  --accent-ink: #0a0a0e;
+  --ticker-bg: #c8ff2e;
+  --ticker-ink: #0a0a0e;
+  --blob-a: rgba(0, 240, 200, 0.42);
+  --blob-b: rgba(200, 255, 46, 0.32);
+  --blob-c: rgba(255, 42, 133, 0.34);
+  --rim-glow: rgba(200, 255, 46, 0.56);
+  color: var(--text);
+  background:
+    radial-gradient(95% 70% at 88% 10%, rgba(0, 240, 200, 0.45) 0%, transparent 56%),
+    radial-gradient(95% 70% at 8% 88%, rgba(16, 8, 92, 0.72) 0%, transparent 60%),
+    linear-gradient(155deg, #1638f5 0%, #1028c4 48%, #070f3d 100%);
+}
+
+/* --------------------------------------------------------------------------
+   3. .mood-magenta — Hot Wrapped Magenta (#E51968 -> #120816 + Cyan/Peach)
+   -------------------------------------------------------------------------- */
+.mood-magenta,
+.mood-blush {
+  --bg: #e51968;
+  --bg-elevated: rgba(18, 8, 22, 0.5);
+  --surface: rgba(255, 255, 255, 0.14);
+  --surface-strong: rgba(0, 240, 200, 0.22);
+  --card-bg: rgba(22, 9, 26, 0.84);
+  --paper-card: #1d0c24;
+  --paper-ink: #ffffff;
+  --border: rgba(255, 255, 255, 0.28);
+  --border-soft: rgba(0, 240, 200, 0.26);
+  --text: #ffffff;
+  --text-muted: rgba(255, 245, 249, 0.84);
+  --text-faint: rgba(255, 245, 249, 0.6);
+  --accent-1: #00f0c8;
+  --accent-2: #ffb38a;
+  --accent-3: #c8ff2e;
+  --accent-4: #ff7ab8;
+  --accent-ink: #0a0a0e;
+  --ticker-bg: #ffcf4d;
+  --ticker-ink: #120816;
+  --blob-a: rgba(255, 138, 102, 0.52);
+  --blob-b: rgba(0, 240, 200, 0.34);
+  --blob-c: rgba(145, 25, 229, 0.42);
+  --rim-glow: rgba(0, 240, 200, 0.52);
+  color: var(--text);
+  background:
+    radial-gradient(95% 68% at 16% 12%, rgba(255, 130, 100, 0.46) 0%, transparent 56%),
+    radial-gradient(90% 66% at 88% 82%, rgba(0, 240, 200, 0.28) 0%, transparent 56%),
+    linear-gradient(158deg, #e51968 0%, #8e114c 44%, #120816 100%);
+}
+
+/* --------------------------------------------------------------------------
+   4. .mood-tangerine — Fiery Tangerine (#FF4F17 -> #140905 + Cream/Lime)
+   -------------------------------------------------------------------------- */
+.mood-tangerine,
+.mood-buttercream {
+  --bg: #ff4f17;
+  --bg-elevated: rgba(20, 9, 5, 0.48);
+  --surface: rgba(255, 248, 232, 0.16);
+  --surface-strong: rgba(200, 255, 46, 0.24);
+  --card-bg: rgba(24, 11, 6, 0.86);
+  --paper-card: #fff4df;
+  --paper-ink: #140905;
+  --border: rgba(255, 244, 224, 0.32);
+  --border-soft: rgba(200, 255, 46, 0.3);
+  --text: #fff8ee;
+  --text-muted: rgba(255, 246, 232, 0.84);
+  --text-faint: rgba(255, 246, 232, 0.62);
+  --accent-1: #c8ff2e;
+  --accent-2: #fff1cf;
+  --accent-3: #ff2a85;
+  --accent-4: #ffaa33;
+  --accent-ink: #140905;
+  --ticker-bg: #140905;
+  --ticker-ink: #c8ff2e;
+  --blob-a: rgba(255, 198, 66, 0.56);
+  --blob-b: rgba(255, 42, 133, 0.34);
+  --blob-c: rgba(200, 255, 46, 0.24);
+  --rim-glow: rgba(200, 255, 46, 0.5);
+  color: var(--text);
+  background:
+    radial-gradient(95% 68% at 86% 12%, rgba(255, 194, 52, 0.52) 0%, transparent 56%),
+    radial-gradient(90% 65% at 10% 90%, rgba(229, 25, 104, 0.34) 0%, transparent 56%),
+    linear-gradient(156deg, #ff4f17 0%, #b3260b 48%, #140905 100%);
+}
+
+/* --------------------------------------------------------------------------
+   5. .mood-emerald — Spotify Signal Emerald (#08694B + #1ED760 / #F0FF66)
+   -------------------------------------------------------------------------- */
+.mood-emerald {
+  --bg: #08694b;
+  --bg-elevated: rgba(4, 24, 18, 0.5);
+  --surface: rgba(240, 255, 246, 0.13);
+  --surface-strong: rgba(30, 215, 96, 0.25);
+  --card-bg: rgba(5, 27, 20, 0.86);
+  --paper-card: #06251b;
+  --paper-ink: #f5fff9;
+  --border: rgba(240, 255, 102, 0.3);
+  --border-soft: rgba(30, 215, 96, 0.32);
+  --text: #f5fff9;
+  --text-muted: rgba(245, 255, 249, 0.82);
+  --text-faint: rgba(245, 255, 249, 0.58);
+  --accent-1: #f0ff66;
+  --accent-2: #1ed760;
+  --accent-3: #00f0c8;
+  --accent-4: #ffffff;
+  --accent-ink: #041b14;
+  --ticker-bg: #1ed760;
+  --ticker-ink: #041b14;
+  --blob-a: rgba(30, 215, 96, 0.45);
+  --blob-b: rgba(240, 255, 102, 0.3);
+  --blob-c: rgba(0, 240, 200, 0.26);
+  --rim-glow: rgba(30, 215, 96, 0.56);
+  color: var(--text);
+  background:
+    radial-gradient(95% 68% at 14% 12%, rgba(30, 215, 96, 0.42) 0%, transparent 56%),
+    radial-gradient(90% 66% at 88% 88%, rgba(240, 255, 102, 0.22) 0%, transparent 56%),
+    linear-gradient(156deg, #08694b 0%, #063d2c 52%, #041a13 100%);
+}
+
+/* --------------------------------------------------------------------------
+   6. .mood-ultraviolet — Neon Ultraviolet (#3B128F + #00F0C8 + #FF3B9A)
+   -------------------------------------------------------------------------- */
+.mood-ultraviolet,
+.mood-twilight {
+  --bg: #3b128f;
+  --bg-elevated: rgba(14, 6, 36, 0.52);
+  --surface: rgba(255, 255, 255, 0.13);
+  --surface-strong: rgba(0, 240, 200, 0.22);
+  --card-bg: rgba(17, 7, 40, 0.86);
+  --paper-card: #160936;
+  --paper-ink: #ffffff;
+  --border: rgba(0, 240, 200, 0.3);
+  --border-soft: rgba(255, 59, 154, 0.28);
+  --text: #ffffff;
+  --text-muted: rgba(248, 244, 255, 0.82);
+  --text-faint: rgba(248, 244, 255, 0.58);
+  --accent-1: #00f0c8;
+  --accent-2: #ff3b9a;
+  --accent-3: #c8ff2e;
+  --accent-4: #a882ff;
+  --accent-ink: #0f0626;
+  --ticker-bg: #ff3b9a;
+  --ticker-ink: #ffffff;
+  --blob-a: rgba(255, 59, 154, 0.44);
+  --blob-b: rgba(0, 240, 200, 0.34);
+  --blob-c: rgba(132, 68, 255, 0.5);
+  --rim-glow: rgba(0, 240, 200, 0.55);
+  color: var(--text);
+  background:
+    radial-gradient(95% 68% at 88% 12%, rgba(255, 59, 154, 0.42) 0%, transparent 56%),
+    radial-gradient(90% 66% at 10% 88%, rgba(0, 240, 200, 0.3) 0%, transparent 56%),
+    linear-gradient(156deg, #3b128f 0%, #240c60 52%, #0d0522 100%);
+}
+
+/* --------------------------------------------------------------------------
+   7. .mood-lime — Brutalist Acid Lime (#C8FF2E + Jet Black #0A0A0E Ink!)
+   -------------------------------------------------------------------------- */
+.mood-lime {
+  --bg: #c8ff2e;
+  --bg-elevated: rgba(10, 10, 14, 0.08);
+  --surface: rgba(10, 10, 14, 0.08);
+  --surface-strong: rgba(10, 10, 14, 0.14);
+  --card-bg: #0a0a0e;
+  --paper-card: #0a0a0e;
+  --paper-ink: #f7f8fa;
+  --border: rgba(10, 10, 14, 0.24);
+  --border-soft: rgba(10, 10, 14, 0.16);
+  --text: #0a0a0e;
+  --text-muted: rgba(10, 10, 14, 0.78);
+  --text-faint: rgba(10, 10, 14, 0.56);
+  --accent-1: #0a0a0e;
+  --accent-2: #e51968;
+  --accent-3: #1638f5;
+  --accent-4: #ffffff;
+  --accent-ink: #c8ff2e;
+  --ticker-bg: #0a0a0e;
+  --ticker-ink: #c8ff2e;
+  --blob-a: rgba(30, 215, 96, 0.45);
+  --blob-b: rgba(255, 255, 255, 0.5);
+  --blob-c: rgba(0, 240, 200, 0.34);
+  --rim-glow: rgba(10, 10, 14, 0.4);
+  --shadow-soft: 0 12px 26px rgba(10, 10, 14, 0.18);
+  --shadow-card: 0 22px 48px rgba(10, 10, 14, 0.28);
+  color: var(--text);
+  background:
+    radial-gradient(95% 65% at 88% 10%, rgba(240, 255, 102, 0.85) 0%, transparent 56%),
+    radial-gradient(90% 62% at 10% 90%, rgba(30, 215, 96, 0.45) 0%, transparent 56%),
+    linear-gradient(156deg, #c8ff2e 0%, #a8f01a 56%, #88e624 100%);
+}
+
+/* --------------------------------------------------------------------------
+   8. .mood-coral — Electric Coral Chrome (#FF3864 -> #160A14)
+   -------------------------------------------------------------------------- */
+.mood-coral {
+  --bg: #ff3864;
+  --bg-elevated: rgba(22, 10, 20, 0.48);
+  --surface: rgba(255, 255, 255, 0.15);
+  --surface-strong: rgba(240, 255, 102, 0.24);
+  --card-bg: rgba(22, 9, 20, 0.86);
+  --paper-card: #fff6f8;
+  --paper-ink: #160a14;
+  --border: rgba(255, 255, 255, 0.3);
+  --border-soft: rgba(240, 255, 102, 0.3);
+  --text: #ffffff;
+  --text-muted: rgba(255, 245, 248, 0.84);
+  --text-faint: rgba(255, 245, 248, 0.6);
+  --accent-1: #f0ff66;
+  --accent-2: #00f0c8;
+  --accent-3: #ff9f43;
+  --accent-4: #ffffff;
+  --accent-ink: #160a14;
+  --ticker-bg: #f0ff66;
+  --ticker-ink: #160a14;
+  --blob-a: rgba(255, 159, 67, 0.48);
+  --blob-b: rgba(0, 240, 200, 0.3);
+  --blob-c: rgba(229, 25, 104, 0.44);
+  --rim-glow: rgba(240, 255, 102, 0.52);
+  color: var(--text);
+  background:
+    radial-gradient(95% 68% at 14% 12%, rgba(255, 159, 67, 0.44) 0%, transparent 56%),
+    radial-gradient(90% 66% at 88% 86%, rgba(229, 25, 104, 0.38) 0%, transparent 56%),
+    linear-gradient(156deg, #ff3864 0%, #b51844 50%, #160a14 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Global Tactile Film Grain & Kinetic Keyframes
+   -------------------------------------------------------------------------- */
+.fx-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+/* Liquid chrome background blobs */
+@keyframes floatBlob {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(20px, -16px, 0) scale(1.1); }
+  66% { transform: translate3d(-16px, 14px, 0) scale(0.94); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes floatBlobReverse {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); }
+  50% { transform: translate3d(-22px, -16px, 0) scale(0.92); }
+  100% { transform: translate3d(0, 0, 0) scale(1.06); }
+}
+
+/* Kinetic Wrapped Slide-In Slam / Pop */
+@keyframes wrappedSlam {
+  0% { opacity: 0; transform: translateY(24px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes wrappedPop {
+  0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Infinite Kinetic Marquee Ticker */
+@keyframes tickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Vinyl spin & Track marquee */
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes trackMarquee {
+  0%, 14% { transform: translateX(0); }
+  86%, 100% { transform: translateX(var(--marquee-shift, -36%)); }
+}
+
+/* Equalizer bars */
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+/* Sparkle twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.24; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes kenBurnsA {
+  0% { transform: scale(1.02); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes kenBurnsB {
+  0% { transform: scale(1.07); }
+  100% { transform: scale(1.02); }
+}
+
+.ken-burns-a { animation: kenBurnsA 14s var(--ease-ambient) infinite alternate; will-change: transform; }
+.ken-burns-b { animation: kenBurnsB 15s var(--ease-ambient) infinite alternate; will-change: transform; }
+
+/* Translucent Tape (kept crisp & modern as chrome sticker strip) */
+.washi-tape {
+  position: absolute;
+  width: 66px;
+  height: 17px;
+  border-radius: 3px;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.44), rgba(0, 240, 200, 0.46), rgba(255, 42, 133, 0.36));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns-a,
+  .ken-burns-b {
+    animation: none;
+  }
+}
