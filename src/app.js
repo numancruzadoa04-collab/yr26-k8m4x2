@@ -7,8 +7,16 @@
 (function () {
   'use strict';
 
-  const C = window.REWIND_CONFIG;
+  let C = window.REWIND_CONFIG;
   if (!C) return;
+
+  const IS_EDITOR_PREVIEW = (() => {
+    try {
+      return new URLSearchParams(window.location.search).get('preview') === 'editor';
+    } catch (_) {
+      return false;
+    }
+  })();
 
   const TOTAL_SLIDES = 13;
   const PASSIVE_DURATION = 9000;
@@ -43,6 +51,9 @@
     'mood-lime': '#C8FF2E',
     'mood-coral': '#FF3864'
   };
+
+  let resizeBound = false;
+  let globalEventsBound = false;
 
   const state = {
     unlocked: false,
@@ -113,7 +124,7 @@
   const lockDots = document.getElementById('lockDots');
   const lockHint = document.getElementById('lockHint');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const PASSCODE = String((C.meta && C.meta.passcode) || '2230');
+  let PASSCODE = String((C.meta && C.meta.passcode) || '2230');
 
   const pad2 = (n) => String(n).padStart(2, '0');
   const esc = (str) => String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
@@ -147,10 +158,11 @@
     return src.endsWith('.mp4') || src.endsWith('.webm') || src.endsWith('.mov');
   }
 
-  function getFacePos(src, fallbackPos) {
+  function getFacePos(src, explicitPos) {
     const map = C.facePositions || {};
+    if (explicitPos) return explicitPos;
     if (src && map[src]) return map[src];
-    return fallbackPos || '50% 32%';
+    return '50% 32%';
   }
 
   /* Seamless Photo or Muted Looping Video renderer (auto face-first framing) */
@@ -486,6 +498,12 @@
     const plushie = C.plushieFamily || { photos: [] };
     const mosaic = C.mosaic || [];
     const finale = C.finale || {};
+    const hdr = C.headers || {};
+    const hMarch = hdr.march || {};
+    const hSpring = hdr.spring || {};
+    const hSummer = hdr.summer || {};
+    const hFall = hdr.fall || {};
+    const hMosaic = hdr.mosaic || {};
 
     /* 01 Cover — .mood-obsidian (The Marías — No One Noticed) — Face-Safe Framed Showcase */
     const s01 = `
@@ -544,7 +562,7 @@
             <p>${esc(feb.footerNote || 'Tap any card to open it full-screen.')}</p>
             <span class="hand-note" style="white-space:nowrap">${esc(feb.handNote || 'top 8 + v-day ♥')}</span>
           </div>
-          ${renderTicker('AUTOMATHIC TOP 8 • FEB FAIR • VALENTINE’S 2026', '#00f0c8', '#0a0a0e')}
+          ${renderTicker(feb.ticker || 'AUTOMATHIC TOP 8 • FEB FAIR • VALENTINE’S 2026', '#00f0c8', '#0a0a0e')}
         </div>
       </section>
     `;
@@ -554,8 +572,8 @@
       <section class="slide ${SLIDE_MOODS[3]}" data-slide="3" aria-label="March adventures flip polaroid deck">
         <div class="s3-wrap">
           <div class="s3-header">
-            <span class="kicker">CHAPTER 04 • MARCH ADVENTURES</span>
-            <h2 class="serif-title s3-title">Six frames of <em>March.</em></h2>
+            <span class="kicker">${esc(hMarch.kicker || 'CHAPTER 04 • MARCH ADVENTURES')}</span>
+            <h2 class="serif-title s3-title">${esc(hMarch.heading || 'Six frames of')} <em>${esc(hMarch.headingItalic || 'March.')}</em></h2>
           </div>
           <div class="polaroid-stage" id="polaroidStage" data-interactive role="button" tabindex="0" aria-label="Tap to flip to next March polaroid">
             ${eras.map((card, i) => `
@@ -580,7 +598,7 @@
             <div class="era-dots" id="eraDots">
               ${eras.map((_, i) => `<button type="button" class="era-dot ${i === 0 ? 'is-active' : ''}" data-era-dot="${i}" data-interactive aria-label="Show polaroid ${i + 1}"></button>`).join('')}
             </div>
-            <button class="ink-pill-btn" id="flipEraBtn" type="button" data-interactive>Flip card ↻</button>
+            <button class="ink-pill-btn" id="flipEraBtn" type="button" data-interactive>${esc(hMarch.flipBtn || 'Flip card ↻')}</button>
           </div>
         </div>
       </section>
@@ -592,8 +610,8 @@
       <section class="slide ${SLIDE_MOODS[4]}" data-slide="4" aria-label="Spring and school era ticket stubs">
         <div class="s6-wrap">
           <div class="slide-header" style="margin-bottom:0">
-            <span class="kicker">CHAPTER 05 • APR — JUN 2026</span>
-            <h2 class="serif-title s6-title">Spring &amp; <em>school era.</em></h2>
+            <span class="kicker">${esc(hSpring.kicker || 'CHAPTER 05 • APR — JUN 2026')}</span>
+            <h2 class="serif-title s6-title">${esc(hSpring.heading || 'Spring &')} <em>${esc(hSpring.headingItalic || 'school era.')}</em></h2>
           </div>
           <div class="ticket-list" data-interactive>
             ${tickets.map((t, i) => `
@@ -630,10 +648,10 @@
         <div class="s4-wrap">
           <div class="slide-header" style="margin-bottom:0">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span class="kicker">CHAPTER 06 • SUMMER CINEMA</span>
+              <span class="kicker">${esc(hSummer.kicker || 'CHAPTER 06 • SUMMER CINEMA')}</span>
               <span class="mono-tag" id="cinemaTimecode" style="color:var(--accent-2)">${esc(firstStill.timecode || 'JUN 2026')}</span>
             </div>
-            <h2 class="slide-title">Living <em>stills.</em></h2>
+            <h2 class="slide-title">${esc(hSummer.heading || 'Living')} <em>${esc(hSummer.headingItalic || 'stills.')}</em></h2>
           </div>
           <div class="cinema-frame" data-interactive id="cinemaFrame">
             ${stills.map((st, i) => (
@@ -695,8 +713,8 @@
       <section class="slide ${SLIDE_MOODS[8]}" data-slide="8" aria-label="Fall milestones 3D holographic cards">
         <div class="s7-wrap">
           <div class="slide-header" style="margin-bottom:0">
-            <span class="kicker">CHAPTER 09 • OCT — NOV 2026</span>
-            <h2 class="serif-title s7-title">Fall <em>milestones.</em></h2>
+            <span class="kicker">${esc(hFall.kicker || 'CHAPTER 09 • OCT — NOV 2026')}</span>
+            <h2 class="serif-title s7-title">${esc(hFall.heading || 'Fall')} <em>${esc(hFall.headingItalic || 'milestones.')}</em></h2>
           </div>
           <div class="holo-stage-wrap">
             <article class="archival-holo-card" id="holoCard" data-interactive>
@@ -741,7 +759,7 @@
               <button type="button" class="vision-pin" data-vision-idx="${i}" data-interactive aria-pressed="false">
                 <div class="vision-pin-inner">
                   <div class="vision-pin-face vision-pin-front">
-                    ${pin.pinImg ? `<img src="${esc(pin.pinImg)}" alt="${esc(pin.goal || pin.tag || 'Pinterest pin')}" loading="eager" decoding="async" style="object-position:${esc(getFacePos(pin.pinImg, '50% 50%'))}" />` : ''}
+                    ${pin.pinImg ? renderMedia({ src: pin.pinImg, type: pin.pinType || 'image', objectPosition: pin.pinObjectPosition || getFacePos(pin.pinImg, '50% 50%'), alt: pin.goal || pin.tag || 'Pinterest pin' }, { className: 'media-cover' }) : ''}
                     <span class="washi-tape ${esc(pin.tapeClass || 'washi-tape--pink')}" style="top:-7px;left:50%;margin-left:-26px;width:52px;height:14px;transform:rotate(${i % 2 === 0 ? '-3deg' : '3deg'})" aria-hidden="true"></span>
                     <span class="vision-pin-tag">${esc(pin.tag || '2026 PIN')}</span>
                     <div style="display:flex;flex-direction:column;gap:2px">
@@ -783,12 +801,16 @@
           <div class="plushie-stage" data-interactive>
             <div class="plushie-photo-main" id="plushieMainCard" data-interactive role="button" tabindex="0" aria-label="Enlarge main plushie family photo">
               <span class="washi-tape washi-tape--sage" style="top:-9px;left:50%;margin-left:-34px;width:68px;height:18px;transform:rotate(-2deg)" aria-hidden="true"></span>
-              <img id="plushieMainImg" src="${esc(pMain.src || '')}" alt="${esc(pMain.label || 'Plushie family crew')}" loading="eager" style="object-position:${esc(getFacePos(pMain.src, '50% 48%'))}" />
+              <div id="plushieMainMedia" style="position:relative;flex:1;min-height:0;width:100%;overflow:hidden;border-radius:5px">
+                ${renderMedia(pMain, { className: 'media-cover' })}
+              </div>
               <span class="plushie-photo-label" id="plushieMainLabel">${esc(pMain.shortLabel || '')}</span>
             </div>
             <div class="plushie-photo-inset" id="plushieInsetCard" data-interactive role="button" tabindex="0" aria-label="Swap cozy plushie photo to front">
               <span class="washi-tape washi-tape--pink" style="top:-8px;left:50%;margin-left:-26px;width:52px;height:15px;transform:rotate(4deg)" aria-hidden="true"></span>
-              <img id="plushieInsetImg" src="${esc(pInset.src || '')}" alt="${esc(pInset.label || 'Cozy plushie night')}" loading="eager" style="object-position:${esc(getFacePos(pInset.src, '50% 42%'))}" />
+              <div id="plushieInsetMedia" style="position:relative;flex:1;min-height:0;width:100%;overflow:hidden;border-radius:5px">
+                ${renderMedia(pInset, { className: 'media-cover' })}
+              </div>
               <span class="plushie-photo-label" id="plushieInsetLabel">${esc(pInset.shortLabel || '')}</span>
             </div>
           </div>
@@ -809,9 +831,9 @@
       <section class="slide ${SLIDE_MOODS[11]}" data-slide="11" aria-label="Our 2026 scrapbook mosaic">
         <div class="mosaic-wrap">
           <div class="slide-header" style="margin-bottom:0">
-            <span class="kicker">CHAPTER 12 • FULL ARCHIVE</span>
-            <h2 class="slide-title">Our 2026 <em>scrapbook.</em></h2>
-            <p class="slide-subtitle">Tap any photo or clip to enlarge.</p>
+            <span class="kicker">${esc(hMosaic.kicker || 'CHAPTER 12 • FULL ARCHIVE')}</span>
+            <h2 class="slide-title">${esc(hMosaic.heading || 'Our 2026')} <em>${esc(hMosaic.headingItalic || 'scrapbook.')}</em></h2>
+            <p class="slide-subtitle">${esc(hMosaic.subtitle || 'Tap any photo or clip to enlarge.')}</p>
           </div>
           <div class="mosaic-grid" data-interactive>
             ${mosaic.map((item, i) => `
@@ -823,7 +845,7 @@
             `).join('')}
           </div>
           <div class="slide-footer">
-            <span class="hand-note" style="font-size:1.25rem">every month, saved in one place.</span>
+            <span class="hand-note" style="font-size:1.25rem">${esc(hMosaic.footerHand || 'every month, saved in one place.')}</span>
             <span class="mono-tag" style="opacity:0.58">${mosaic.length} MEMORIES</span>
           </div>
         </div>
@@ -843,7 +865,7 @@
             <p>${esc(finale.letter || '')}</p>
             <span class="finale-signoff">${esc(finale.signoff || '— always yours, Numan.')}</span>
           </div>
-          ${renderTicker('NUMAN & JEAN • 2026 WRAPPED • TOP 0.001%', '#c8ff2e', '#0a0a0e')}
+          ${renderTicker(finale.ticker || 'NUMAN & JEAN • 2026 WRAPPED • TOP 0.001%', '#c8ff2e', '#0a0a0e')}
           <div class="finale-actions">
             <div class="finale-btn-row">
               <button type="button" class="editorial-btn" id="downloadPosterBtn" data-interactive>Save Wrapped poster ↓</button>
@@ -946,7 +968,10 @@
     if (state.lockTopoCanvas) state.lockTopoCtx = state.lockTopoCanvas.getContext('2d');
     if (state.finaleTopoCanvas) state.finaleTopoCtx = state.finaleTopoCanvas.getContext('2d');
     resizeTopo();
-    window.addEventListener('resize', resizeTopo);
+    if (!resizeBound) {
+      resizeBound = true;
+      window.addEventListener('resize', resizeTopo);
+    }
   }
 
   function resizeOneTopo(canvas, ctx) {
@@ -1201,7 +1226,8 @@
       canvas.dataset.ready = '1';
     }
 
-    if (state.scratchBound) return;
+    if (canvas.dataset.bound === '1') return;
+    canvas.dataset.bound = '1';
     state.scratchBound = true;
     let drawing = false;
     let strokes = 0;
@@ -1355,14 +1381,15 @@
     state.plushieMainIdx = (state.plushieMainIdx + 1) % photos.length;
     const main = photos[state.plushieMainIdx];
     const inset = photos[(state.plushieMainIdx + 1) % photos.length];
-    const mainImg = document.getElementById('plushieMainImg');
+    const mainBox = document.getElementById('plushieMainMedia');
     const mainLbl = document.getElementById('plushieMainLabel');
-    const insetImg = document.getElementById('plushieInsetImg');
+    const insetBox = document.getElementById('plushieInsetMedia');
     const insetLbl = document.getElementById('plushieInsetLabel');
-    if (mainImg) { mainImg.src = main.src; mainImg.alt = main.label || ''; mainImg.style.objectPosition = getFacePos(main.src, '50% 45%'); }
+    if (mainBox) { mainBox.innerHTML = renderMedia(main, { className: 'media-cover' }); }
     if (mainLbl) mainLbl.textContent = main.shortLabel || '';
-    if (insetImg) { insetImg.src = inset.src; insetImg.alt = inset.label || ''; insetImg.style.objectPosition = getFacePos(inset.src, '50% 45%'); }
+    if (insetBox) { insetBox.innerHTML = renderMedia(inset, { className: 'media-cover' }); }
     if (insetLbl) insetLbl.textContent = inset.shortLabel || '';
+    syncSlideVideos(state.index);
   }
 
   /* ------------------------------------------------------------------------
@@ -1574,23 +1601,37 @@
     lockHint.classList.toggle('is-error', Boolean(isError));
   }
 
+  function applyLockConfig() {
+    const lk = C.lock || {};
+    PASSCODE = String((C.meta && C.meta.passcode) || lk.passcode || '2230');
+    const kickerEl = lockOverlay && lockOverlay.querySelector('.lock-kicker');
+    const titleEl = lockOverlay && lockOverlay.querySelector('.lock-title');
+    if (kickerEl) kickerEl.textContent = lk.kicker || '2026 WRAPPED • PRIVATE';
+    if (titleEl) titleEl.textContent = lk.title || 'For Jean’s eyes only.';
+    if (lockHint) setLockHint(lk.hint || 'enter our four numbers', false);
+  }
+
   function handleLockInput(key) {
+    const lk = C.lock || {};
+    const defaultHint = lk.hint || 'enter our four numbers';
+    const wrongHint = lk.wrongHint || 'hint: our four numbers ♡';
+    const welcomeToast = lk.welcomeToast || 'Welcome in, Jean ♡';
     if (state.unlocked || state.lockBusy) return;
     if (key === 'heart') {
-      setLockHint('hint: our four numbers ♡', false);
+      setLockHint(wrongHint, false);
       return;
     }
     if (key === 'back') {
       state.pinInput = state.pinInput.slice(0, -1);
       renderLockDots(false);
-      setLockHint('enter our four numbers', false);
+      setLockHint(defaultHint, false);
       return;
     }
     if (!/^[0-9]$/.test(key) || state.pinInput.length >= 4) return;
 
     state.pinInput += key;
     renderLockDots(false);
-    setLockHint('enter our four numbers', false);
+    setLockHint(defaultHint, false);
 
     if (state.pinInput.length === 4) {
       if (state.pinInput === PASSCODE) {
@@ -1599,12 +1640,12 @@
         state.elapsed = 0;
         state.lastTick = performance.now();
         if (lockOverlay) lockOverlay.classList.add('is-unlocked');
-        showToast('Welcome in, Jean ♡', 2800);
+        showToast(welcomeToast, 2800);
         setTimeout(() => { state.lockBusy = false; }, 450);
       } else {
         state.lockBusy = true;
         renderLockDots(true);
-        setLockHint('hint: our four numbers ♡', true);
+        setLockHint(wrongHint, true);
         setTimeout(() => {
           state.pinInput = '';
           renderLockDots(false);
@@ -1618,19 +1659,115 @@
      Event Wiring
      ------------------------------------------------------------------------ */
   function bindEvents() {
-    if (lockOverlay) {
-      lockOverlay.querySelectorAll('[data-lock-key]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          handleLockInput(btn.dataset.lockKey);
+    if (!globalEventsBound) {
+      globalEventsBound = true;
+      if (lockOverlay) {
+        lockOverlay.querySelectorAll('[data-lock-key]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleLockInput(btn.dataset.lockKey);
+          });
         });
+      }
+
+      soundToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      if (lightboxCycleBtn) {
+        lightboxCycleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const boards = ((C.visionBoard && C.visionBoard.boards) || []);
+          if (!boards.length) return;
+          state.visionBoardIdx = (state.visionBoardIdx + 1) % boards.length;
+          openLightbox(boards[state.visionBoardIdx], { mode: 'board' });
+        });
+      }
+
+      lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      if (desktopPrev) desktopPrev.addEventListener('click', () => { if (state.unlocked) goToSlide(state.index - 1); });
+      if (desktopNext) desktopNext.addEventListener('click', () => { if (state.unlocked) goToSlide(state.index + 1); });
+
+      const INTERACTIVE_SELECTOR = '[data-interactive], .lock-overlay, button, a, input, canvas.scratch-canvas, .vision-pin, .vision-board-btn, .plushie-photo-main, .plushie-photo-inset, .plushie-swap-btn, .mosaic-tile, .montage-card, .date-ticket, .polaroid-stage, .quiz-opt, .still-btn, .archival-holo-card, video[controls]';
+      let downX = 0;
+      let downY = 0;
+      let downTime = 0;
+      let holdTimer = null;
+      let wasHeld = false;
+
+      shell.addEventListener('pointerdown', (e) => {
+        if (!state.unlocked || !lightbox.hidden) return;
+        if (e.target.closest(INTERACTIVE_SELECTOR)) return;
+        downX = e.clientX;
+        downY = e.clientY;
+        downTime = performance.now();
+        wasHeld = false;
+        holdTimer = setTimeout(() => {
+          state.isHolding = true;
+          wasHeld = true;
+          pausePill.hidden = false;
+        }, 240);
+      });
+
+      shell.addEventListener('pointerup', (e) => {
+        clearTimeout(holdTimer);
+        if (state.isHolding) {
+          state.isHolding = false;
+          pausePill.hidden = true;
+        }
+        if (!state.unlocked || !lightbox.hidden || wasHeld) return;
+        if (e.target.closest(INTERACTIVE_SELECTOR)) return;
+        if (!downTime) return;
+        const dx = e.clientX - downX;
+        const dy = e.clientY - downY;
+        downTime = 0;
+
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) goToSlide(state.index + 1);
+          else goToSlide(state.index - 1);
+          return;
+        }
+
+        if (Math.abs(dx) < 18 && Math.abs(dy) < 18) {
+          const rect = shell.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          if (relX < 0.3) goToSlide(state.index - 1);
+          else goToSlide(state.index + 1);
+        }
+      });
+
+      shell.addEventListener('pointercancel', () => {
+        clearTimeout(holdTimer);
+        if (state.isHolding) {
+          state.isHolding = false;
+          pausePill.hidden = true;
+        }
+        downTime = 0;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!state.unlocked) {
+          if (/^[0-9]$/.test(e.key)) handleLockInput(e.key);
+          else if (e.key === 'Backspace') { e.preventDefault(); handleLockInput('back'); }
+          return;
+        }
+        if (e.key === 'Escape' && !lightbox.hidden) { closeLightbox(); return; }
+        if (!lightbox.hidden) return;
+        if (e.key === 'ArrowRight') goToSlide(state.index + 1);
+        if (e.key === 'ArrowLeft') goToSlide(state.index - 1);
+        if (e.key === 'm' || e.key === 'M') toggleMusic();
+        if (e.key === ' ') {
+          e.preventDefault();
+          state.isPaused = !state.isPaused;
+          pausePill.hidden = !state.isPaused;
+        }
       });
     }
-
-    soundToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMusic();
-    });
 
     const enterWithSoundBtn = document.getElementById('enterWithSound');
     if (enterWithSoundBtn) {
@@ -1798,16 +1935,6 @@
       });
     }
 
-    if (lightboxCycleBtn) {
-      lightboxCycleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const boards = ((C.visionBoard && C.visionBoard.boards) || []);
-        if (!boards.length) return;
-        state.visionBoardIdx = (state.visionBoardIdx + 1) % boards.length;
-        openLightbox(boards[state.visionBoardIdx], { mode: 'board' });
-      });
-    }
-
     // Slide 11 Plushie Family (swap or enlarge)
     const plushieMainCard = document.getElementById('plushieMainCard');
     const plushieInsetCard = document.getElementById('plushieInsetCard');
@@ -1843,12 +1970,7 @@
       });
     });
 
-    lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    // Slide 12 Poster & Replay
+    // Slide 13 Poster & Replay
     const posterBtn = document.getElementById('downloadPosterBtn');
     if (posterBtn) posterBtn.addEventListener('click', (e) => { e.stopPropagation(); generateSouvenirPoster(); });
     const replayBtn = document.getElementById('replayBtn');
@@ -1871,90 +1993,77 @@
         goToSlide(0);
       });
     }
+  }
 
-    if (desktopPrev) desktopPrev.addEventListener('click', () => { if (state.unlocked) goToSlide(state.index - 1); });
-    if (desktopNext) desktopNext.addEventListener('click', () => { if (state.unlocked) goToSlide(state.index + 1); });
-
-    // Safe tap left/right, hold-to-pause, horizontal swipe
-    const INTERACTIVE_SELECTOR = '[data-interactive], .lock-overlay, button, a, input, canvas.scratch-canvas, .vision-pin, .vision-board-btn, .plushie-photo-main, .plushie-photo-inset, .plushie-swap-btn, .mosaic-tile, .montage-card, .date-ticket, .polaroid-stage, .quiz-opt, .still-btn, .archival-holo-card, video[controls]';
-    let downX = 0;
-    let downY = 0;
-    let downTime = 0;
-    let holdTimer = null;
-    let wasHeld = false;
-
-    shell.addEventListener('pointerdown', (e) => {
-      if (!state.unlocked || !lightbox.hidden) return;
-      if (e.target.closest(INTERACTIVE_SELECTOR)) return;
-      downX = e.clientX;
-      downY = e.clientY;
-      downTime = performance.now();
-      wasHeld = false;
-      holdTimer = setTimeout(() => {
-        state.isHolding = true;
-        wasHeld = true;
-        pausePill.hidden = false;
-      }, 240);
-    });
-
-    shell.addEventListener('pointerup', (e) => {
-      clearTimeout(holdTimer);
-      if (state.isHolding) {
-        state.isHolding = false;
-        pausePill.hidden = true;
+  /* ------------------------------------------------------------------------
+     Safe Local Copy Studio Bridge (?preview=editor ONLY)
+     Zero effect on normal visitors or GitHub Pages deployment.
+     ------------------------------------------------------------------------ */
+  function patchMediaPositionsInPlace(targetSrc, newPos) {
+    if (!targetSrc || !newPos) return;
+    const norm = String(targetSrc).split('?')[0];
+    document.querySelectorAll('img, video').forEach((el) => {
+      const attrSrc = (el.getAttribute('src') || '').split('?')[0];
+      if (attrSrc === norm) {
+        el.style.objectPosition = newPos;
       }
-      if (!state.unlocked || !lightbox.hidden || wasHeld) return;
-      if (e.target.closest(INTERACTIVE_SELECTOR)) return;
-      if (!downTime) return;
-      const dx = e.clientX - downX;
-      const dy = e.clientY - downY;
-      downTime = 0;
+    });
+  }
 
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) goToSlide(state.index + 1);
-        else goToSlide(state.index - 1);
+  function setupEditorPreviewBridge() {
+    if (!IS_EDITOR_PREVIEW) return;
+    window.addEventListener('message', (e) => {
+      if (e.origin !== window.location.origin && window.location.protocol !== 'file:') return;
+      const msg = e.data;
+      if (!msg) return;
+
+      // Fast 60fps in-place crop patch (zero DOM teardown / zero image re-fetch!)
+      if (msg.type === 'EDITOR_CROP') {
+        if (msg.config) C = msg.config;
+        patchMediaPositionsInPlace(msg.src, msg.pos);
+        if (typeof msg.slideIndex === 'number' && msg.slideIndex >= 0 && state.index !== msg.slideIndex) {
+          state.unlocked = true;
+          if (lockOverlay) lockOverlay.classList.add('is-unlocked');
+          goToSlide(msg.slideIndex);
+        }
         return;
       }
 
-      if (Math.abs(dx) < 18 && Math.abs(dy) < 18) {
-        const rect = shell.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width;
-        if (relX < 0.3) goToSlide(state.index - 1);
-        else goToSlide(state.index + 1);
+      if (msg.type !== 'EDITOR_SYNC' || !msg.config) return;
+
+      C = msg.config;
+      state.scratchCleared = false;
+      state.visionDone.clear();
+      applyLockConfig();
+      renderAllSlides();
+      layoutPolaroids();
+      setupTopoCanvas();
+      bindHoloTilt();
+      bindEvents();
+
+      const targetIdx = typeof msg.slideIndex === 'number' ? msg.slideIndex : -1;
+      if (targetIdx === -1) {
+        state.unlocked = false;
+        state.pinInput = '';
+        renderLockDots(false);
+        if (lockOverlay) lockOverlay.classList.remove('is-unlocked');
+        goToSlide(0);
+      } else {
+        state.unlocked = true;
+        if (lockOverlay) lockOverlay.classList.add('is-unlocked');
+        goToSlide(targetIdx);
       }
     });
 
-    shell.addEventListener('pointercancel', () => {
-      clearTimeout(holdTimer);
-      if (state.isHolding) {
-        state.isHolding = false;
-        pausePill.hidden = true;
-      }
-      downTime = 0;
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (!state.unlocked) {
-        if (/^[0-9]$/.test(e.key)) handleLockInput(e.key);
-        else if (e.key === 'Backspace') { e.preventDefault(); handleLockInput('back'); }
-        return;
-      }
-      if (e.key === 'Escape' && !lightbox.hidden) { closeLightbox(); return; }
-      if (!lightbox.hidden) return;
-      if (e.key === 'ArrowRight') goToSlide(state.index + 1);
-      if (e.key === 'ArrowLeft') goToSlide(state.index - 1);
-      if (e.key === 'm' || e.key === 'M') toggleMusic();
-      if (e.key === ' ') {
-        e.preventDefault();
-        state.isPaused = !state.isPaused;
-        pausePill.hidden = !state.isPaused;
-      }
-    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'EDITOR_READY' }, '*');
+    }
   }
 
   /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
+  applyLockConfig();
   buildProgressRail();
   renderAllSlides();
   layoutPolaroids();
@@ -1962,5 +2071,6 @@
   bindHoloTilt();
   bindEvents();
   goToSlide(0);
+  setupEditorPreviewBridge();
   state.rafId = requestAnimationFrame(tickLoop);
 })();

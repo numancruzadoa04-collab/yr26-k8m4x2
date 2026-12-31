@@ -16,6 +16,15 @@ window.REWIND_CONFIG = {
     passcode: '2230'
   },
 
+  /* 00 Passcode Lock Screen Copy */
+  lock: {
+    kicker: '2026 WRAPPED • Us special',
+    title: 'Our Year in Review',
+    hint: 'enter our four numbers',
+    wrongHint: 'hint: Day of our birth dates (ladies first) ♡',
+    welcomeToast: 'Welcome aboard ♡'
+  },
+
   /* Explosive Spotify Wrapped 2026 chromatic palettes */
   palettes: {
     obsidian: { a: '#00f0c8', b: '#ff2a85', c: '#2b6cff' },
@@ -70,7 +79,14 @@ window.REWIND_CONFIG = {
     'assets/curated/vision/pin-kbbq.jpg': '50% 48%',
     'assets/curated/vision/pin-movie.jpg': '50% 62%',
     'assets/curated/vision/pin-bouquet.jpg': '50% 46%',
-    'assets/curated/vision/pin-plushies.jpg': '50% 44%'
+    'assets/curated/vision/pin-plushies.jpg': '50% 44%',
+    'assets/curated/clips/upload-s01-hero-1798716101438.mp4': '36% 41%',
+    'assets/curated/photos/upload-s02-opt-1-1798716599360.jpg': '64% 81%',
+    'assets/curated/photos/upload-s02-opt-2-1798716552512.jpg': '50% 35%',
+    'assets/curated/photos/upload-s02-opt-3-1798716652428.jpg': '50% 35%',
+    'assets/curated/clips/upload-s03-feb-1-1798717051605.mp4': '62% 77%',
+    'assets/curated/clips/upload-s03-feb-2-1798716937942.mp4': '50% 35%',
+    'assets/curated/clips/upload-s03-feb-3-1798716930296.mp4': '50% 35%'
   },
 
   /* Per-Slide Real Soundtrack (verified HTTPS 30s .m4a previews + art from data/music-catalog.json) */
@@ -189,12 +205,12 @@ window.REWIND_CONFIG = {
     photoLabel: 'JUN 01 • ENCHANTED KINGDOM',
     headline: 'Numan & Jean',
     headlineItalic: '2026 Wrapped.',
-    note: 'Thirteen loud, sweet chapters of study dates, Feb Fair nights, staycations, vision board wins, Lou, and every song in between.',
+    note: 'Unload the chapters of our dates, staycations, vision board wins, food trips, and all the song in between.',
     heroMedia: {
-      src: 'assets/curated/photos/jun-01-ek-hero-selfie.jpg',
-      type: 'image',
-      alt: 'Numan and Jean smiling close together with peace sign at Enchanted Kingdom',
-      objectPosition: '50% 24%'
+      src: 'assets/curated/clips/upload-s01-hero-1798716101438.mp4',
+      type: 'video',
+      alt: 'Numan and Jean 2026 Wrapped video cover',
+      objectPosition: '36% 41%'
     }
   },
 
@@ -209,28 +225,30 @@ window.REWIND_CONFIG = {
       options: [
         {
           key: 'A',
-          label: 'Jan 27: Study Date',
+          label: 'A simple study date',
           isCorrect: true,
           badge: 'EXACTLY RIGHT ★',
-          response: 'Opening the year with notebooks, quiet company, and pretending we were totally locked in. Still my favorite start to a year.',
+          response: 'We just had to think of a reason to see eachother, luckily we both needed to lock in and start the year with a study date.',
           handNote: 'day one vibes.',
           media: {
-            src: 'assets/curated/clips/jan-27-study-date.mp4',
-            type: 'video',
-            alt: 'January 27 study date clip'
+            src: 'assets/curated/photos/upload-s02-opt-1-1798716599360.jpg',
+            type: 'image',
+            objectPosition: '64% 81%',
+            alt: 'January 27 study date photo'
           }
         },
         {
           key: 'B',
-          label: 'AutoMathic at UPLB',
+          label: 'AutoMathic Contest',
           isCorrect: false,
           badge: 'CLOSE • FEB 7–9',
-          response: 'That was February — when we pulled off Top 8 and turned a math contest into an elite couple trip. Try again!',
+          response: 'Close! February na niyan when we recreated our first date and celebrated my top 8 win! Still a fun weekend with you. Fantasy talaga',
           handNote: 'brains + romance.',
           media: {
-            src: 'assets/curated/photos/feb-automathic-uplb.jpg',
+            src: 'assets/curated/photos/upload-s02-opt-2-1798716552512.jpg',
             type: 'image',
-            alt: 'AutoMathic at UPLB photo'
+            objectPosition: '50% 35%',
+            alt: 'AutoMathic Contest photo'
           }
         },
         {
@@ -238,12 +256,12 @@ window.REWIND_CONFIG = {
           label: 'Feb Fair & Valentine’s',
           isCorrect: false,
           badge: 'WRONG WEEK • FEB 12–14',
-          response: 'Iconic guess, wrong month! Feb Fair lights and Valentine’s magic came right after — we’re saving that reel for the next slide.',
+          response: 'Iconic guess, wrong month! Feb Fair lights and Valentine’s magic came right after — we’re saving that for the next slide.',
           handNote: 'core memory tho.',
           media: {
-            src: 'assets/curated/clips/feb-14-febfair-valentines.mp4',
-            type: 'video',
-            alt: 'Feb Fair Valentines clip'
+            src: 'assets/curated/photos/upload-s02-opt-3-1798716652428.jpg',
+            type: 'image',
+            alt: 'Feb Fair Valentines photo'
           }
         },
         {
@@ -251,11 +269,12 @@ window.REWIND_CONFIG = {
           label: 'Manila Ocean Park',
           isCorrect: false,
           badge: 'MARCH ERA • MAR 13',
-          response: 'That was our chaotic March adventure week! Blue aquarium glow, zero rush, and way too many cute clips. Guess one more!',
+          response: 'We met so much before this! Still one of out best dates so gets',
           handNote: 'so pretty there.',
           media: {
             src: 'assets/curated/clips/mar-13-oceanpark.mp4',
             type: 'video',
+            objectPosition: '50% 100%',
             alt: 'Manila Ocean Park clip'
           }
         }
@@ -334,21 +353,23 @@ window.REWIND_CONFIG = {
     handNote: 'top 8 + v-day ♥',
     items: [
       {
-        src: 'assets/curated/clips/feb-14-febfair-valentines.mp4',
+        src: 'assets/curated/clips/upload-s03-feb-1-1798717051605.mp4',
         type: 'video',
+        objectPosition: '62% 77%',
         date: 'FEB 14, 2026',
         label: 'Feb Fair Valentine’s',
         caption: 'feb 14 under the lights'
       },
       {
-        src: 'assets/curated/photos/feb-automathic-uplb.jpg',
-        type: 'image',
+        src: 'assets/curated/clips/upload-s03-feb-2-1798716937942.mp4',
+        type: 'video',
+        objectPosition: '50% 35%',
         date: 'FEB 7–9, 2026',
-        label: 'AutoMathic Top 8',
-        caption: 'automathic top 8 ★'
+        label: 'No Reaction',
+        caption: 'No Reaction'
       },
       {
-        src: 'assets/curated/clips/feb-12-febfair.mp4',
+        src: 'assets/curated/clips/upload-s03-feb-3-1798716930296.mp4',
         type: 'video',
         date: 'FEB 12, 2026',
         label: 'Feb Fair Night',
